@@ -1,3 +1,6 @@
+Oct 22, 2026
+  migrated to postgres; updated dependencies
+
 Jun 2, 2026
   propagate QUALIFIER/WITH_INFO only for official gene qualifiers, never propagate NOTES (both annotators); updated dependencies
 
