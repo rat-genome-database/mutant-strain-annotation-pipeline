@@ -57,11 +57,14 @@ public class AnnotCache {
                     || !Utils.stringsAreEqual(annotInRgd.getAnnotationExtension(), a.getAnnotationExtension())
                     || !Utils.stringsAreEqual(annotInRgd.getGeneProductFormId(), a.getGeneProductFormId());
 
+            // incoming annotation has no key (key==0): always use the key of the matching annotation in RGD
             if( changed ) {
+                a.setKey(annotInRgd.getKey());
                 dao.updateAnnotation(a, annotInRgd);
+                inRgdAnnots.put(key, a); // cache now reflects the updated row
                 counters.increment(counterPrefix+" updated");
             } else {
-                dao.updateLastModified(a.getKey());
+                dao.updateLastModified(annotInRgd.getKey());
                 counters.increment(counterPrefix+" up-to-date");
             }
             annotInRgd.setLastModifiedDate(new Date());

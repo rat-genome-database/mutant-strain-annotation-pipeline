@@ -1,3 +1,7 @@
+Dec 11, 2026
+  fixed updates of existing annotations (changed fields and last-modified dates were never saved)
+  standardized final OK/FAILED status message; updated dependencies
+
 Jun 2, 2026
   propagate QUALIFIER/WITH_INFO only for official gene qualifiers, never propagate NOTES (both annotators); updated dependencies
 
