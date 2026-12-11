@@ -1,3 +1,7 @@
+Dec 11, 2026
+  fixed updates of existing annotations (changed fields and last-modified dates were never saved)
+  standardized final OK/FAILED status message; updated dependencies
+
 Oct 22, 2026
   migrated to postgres; updated dependencies
 

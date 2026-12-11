@@ -31,10 +31,12 @@ public class Main {
         Strain2AlleleAnnotator strainAnnotator = (Strain2AlleleAnnotator) (bf.getBean("strainAnnotator"));
         Allele2GeneAnnotator alleleAnnotator = (Allele2GeneAnnotator) (bf.getBean("alleleAnnotator"));
 
+        long time0 = System.currentTimeMillis();
         try {
             loader.run(strainAnnotator, alleleAnnotator);
         } catch (Exception e) {
             Utils.printStackTrace(e, loader.log);
+            loader.log.info("=== FAILED === elapsed time: " + Utils.formatElapsedTime(time0, System.currentTimeMillis()));
             throw e;
         }
     }
@@ -61,7 +63,7 @@ public class Main {
 
         memoryMonitor.stop();
         log.info(memoryMonitor.getSummary());
-        log.info("=== DONE ===  elapsed: " + Utils.formatElapsedTime(dateStart.getTime(), System.currentTimeMillis()));
+        log.info("=== OK === elapsed time: " + Utils.formatElapsedTime(dateStart.getTime(), System.currentTimeMillis()));
         log.info("");
     }
 
